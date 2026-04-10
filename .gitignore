@@ -1,0 +1,23 @@
+# Environments
+abhimanu1/
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+.svelte-kit/
+build/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# DB
+*.sqlite3
+*.db
+
+# macOS
+.DS_Store

@@ -1,0 +1,14 @@
+services:
+  abhimanyu_db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: abhimanyu_db
+    ports:
+      - "5432:5432"
+
+  abhimanyu_redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
