@@ -29,7 +29,7 @@ def ask_the_brain(target_url, raw_data):
     """
 
     payload = {
-        "model": "llama3", 
+        "model": "dolphin3:8b", 
         "prompt": prompt, 
         "stream": False
     }
@@ -37,7 +37,10 @@ def ask_the_brain(target_url, raw_data):
     try:
         # Increased timeout to 60s to allow Llama 3 to 'think' on the RTX 3050
         r = requests.post(url, json=payload, timeout=60)
-        return r.json().get("response", "AI failed to generate report logic.")
+        json_data = r.json()
+        if "error" in json_data:
+            return f"Brain Error (Ollama): {json_data['error']}"
+        return json_data.get("response", "AI failed to generate report logic.")
     except Exception as e:
         return f"Brain Connection Error: {str(e)}"
 
@@ -63,7 +66,7 @@ def full_scan_sequence(url):
         raw_recon_string = f"Reconnaissance failed. Target unreachable. Error: {str(e)}"
 
     # STEP 2: ARTIFICIAL INTELLIGENCE ANALYSIS
-    print("[*] CONSULTING THE BRAIN (OLLAMA/LLAMA3)...")
+    print("[*] CONSULTING THE BRAIN (OLLAMA/DOLPHIN3)...")
     final_report = ask_the_brain(url, raw_recon_string)
 
     # STEP 3: PERSISTENCE (SAVE TO POSTGRES)

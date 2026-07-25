@@ -2,8 +2,8 @@ from celery import Celery
 
 celery = Celery(
     "abhimanyu",
-    broker="redis://localhost:6379/0",
-    backend="redis://localhost:6379/0",
+    broker="sqla+sqlite:///./abhimanyu.db",
+    backend="db+sqlite:///./abhimanyu.db",
     include=["app.tasks"]
 )
 
